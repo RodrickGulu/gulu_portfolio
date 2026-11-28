@@ -10,6 +10,10 @@ test('renders portfolio content and contact links', () => {
   render(<App />);
 
   expect(screen.getAllByText('Rodrick Gulu')).toHaveLength(2);
+  expect(screen.getByRole('img', { name: 'Rodrick Gulu profile logo' })).toHaveAttribute(
+    'src',
+    '/resources/Friendly Office Selfie.png'
+  );
   expect(
     screen.getByRole('heading', {
       name: 'Designing elegant digital experiences that feel as good as they work.',

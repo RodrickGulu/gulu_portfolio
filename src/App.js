@@ -228,7 +228,11 @@ function App() {
 
               <div className="profile-card">
                 <div className="profile-card__top">
-                  <div className="profile-badge">RG</div>
+                  <img
+                    className="profile-badge"
+                    src="/resources/Friendly Office Selfie.png"
+                    alt="Rodrick Gulu profile logo"
+                  />
                   <span className="mini-tag">Portfolio 2026</span>
                 </div>
                 <div className="profile-meta">

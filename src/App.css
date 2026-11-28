@@ -411,13 +411,9 @@ body.premium .profile-card {
 .profile-badge {
   width: 82px;
   height: 82px;
-  display: grid;
-  place-items: center;
+  display: block;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--primary), #d6a58d);
-  color: #fff;
-  font-size: 1.75rem;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .mini-tag {
@@ -1040,4 +1036,65 @@ body.premium .profile-card {
 }
  section{
   padding: 80px 20px;
+}
+
+.mcb-root {
+  --mcb-color-primary: var(--primary);
+  --mcb-color-primary-opposite: #ffffff;
+  --mcb-color-primary-or-black: var(--primary);
+  --mcb-color-text: var(--text);
+}
+
+.mcb-root .mcb-bg-purplePrimary {
+  background-color: var(--mcb-color-primary);
+}
+
+.mcb-root .mcb-text-purplePrimary {
+  color: var(--mcb-color-primary);
+}
+
+.mcb-root .mcb-border-purplePrimary {
+  border-color: var(--mcb-color-primary);
+}
+
+.mcb-root .mcb-bg-purpleLight {
+  background-color: var(--primary-soft);
+}
+
+.mcb-root .mcb-bg-whiteBg {
+  background-color: var(--card);
+}
+
+.mcb-root .mcb-text-secondary {
+  color: var(--muted);
+}
+
+.mcb-root .mcb-border-purpleLight {
+  border-color: var(--border);
+}
+
+.mcb-root .mcb-border-lightBlack3 {
+  border-color: var(--border);
+}
+
+body.dark .mcb-root {
+  --mcb-color-primary-opposite: #1d1a17;
+  --mcb-color-primary-or-black: #1d1a17;
+}
+
+body.dark .mcb-root .mcb-bg-white,
+body.dark .mcb-root .mcb-bg-gray-50,
+body.dark .mcb-root .mcb-bg-grayLight {
+  background-color: var(--panel);
+}
+
+body.dark .mcb-root .mcb-text-black,
+body.dark .mcb-root .mcb-text-gray-700,
+body.dark .mcb-root .mcb-text-gray-800 {
+  color: var(--text);
+}
+
+body.dark .mcb-root .mcb-text-secondary,
+body.dark .mcb-root .mcb-text-gray-400 {
+  color: var(--muted);
 }
