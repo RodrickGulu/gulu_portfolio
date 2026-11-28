@@ -166,13 +166,26 @@ body.premium .navbar {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.28);
   color: var(--text);
   border-radius: 999px;
-  padding: 8px 12px;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
-  font-size: 1rem;
+}
+
+.theme-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .hero {
@@ -816,11 +829,15 @@ body.premium .profile-card {
   justify-content: center;
   width: 22px;
   height: 22px;
+  flex: 0 0 22px;
   border-radius: 50%;
   background: rgba(173, 107, 78, 0.12);
   color: var(--primary);
-  font-size: 0.7rem;
-  font-weight: 800;
+}
+
+.social-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .footer {
@@ -839,13 +856,9 @@ body.premium .profile-card {
 .footer__mark {
   width: 40px;
   height: 40px;
-  display: grid;
-  place-items: center;
+  display: block;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .footer__brand strong,
@@ -868,11 +881,18 @@ body.premium .profile-card {
 .footer__socials a {
   width: 36px;
   height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.18);
   color: var(--text);
-  font-weight: 700;
+}
+
+.footer__socials svg {
+  width: 18px;
+  height: 18px;
 }
 
 .footer p {
