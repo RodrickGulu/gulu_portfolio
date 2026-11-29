@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# Rodrick Gulu Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive personal portfolio showcasing my work in software development, artificial intelligence and ICT support.
 
-## Available Scripts
+**Portfolio:** https://github.com/RodrickGulu/gulu_portfolio
 
-In the project directory, you can run:
+## Highlights
 
-### `npm start`
+- Responsive light and dark themes
+- Home, services, about, experience, projects, skills and contact sections
+- Filterable project portfolio
+- Expandable project previews
+- Live demo links and direct links to source code
+- Downloadable CV
+- Email, GitHub and WhatsApp contact links
+- Scroll reveal animations
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Featured Projects
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### GlaucoVision
 
-### `npm test`
+A glaucoma detection system that uses a convolutional neural network to analyse retinal images.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [Live Demo](https://glaucoma-detection.vercel.app/)
+- [Training Notebook](https://github.com/RodrickGulu/Final_Year_Project/blob/main/training_model_with_blurry_image_filter.ipynb)
 
-### `npm run build`
+### Retinal Image Classifier
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Validates uploaded images before they reach the glaucoma diagnosis model, helping reject invalid inputs early.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- [View Notebook](https://github.com/RodrickGulu/Final_Year_Project/blob/main/retinal1.ipynb)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Hit After Hit Studio Website
 
-### `npm run eject`
+A responsive creative studio website with an editorial layout and clear contact path.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- [Visit Website](https://hahrec.vercel.app/)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+More React, Flask and machine learning work is available on [GitHub](https://github.com/RodrickGulu).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Services
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Web Development:** Responsive React frontends with Flask, Spring Boot, Django or Express.js backends
+- **AI & Machine Learning:** Deep learning and computer vision projects, from notebooks to live prediction applications
+- **ICT Systems & Support:** Systems maintenance, user support, technical documentation and ICT policy work
 
-## Learn More
+## Experience
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- ICT Intern at NGAAF Headquarters
+- Cloud computing and security training through Konza Technopolis
+- BSc in Information Technology from Dedan Kimathi University of Technology
+- IT attachment with Kenya National Archives
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Tech Stack
 
-### Code Splitting
+**Frontend**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- React
+- JavaScript
+- HTML
+- CSS
 
-### Analyzing the Bundle Size
+**Languages and Frameworks**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Python
+- Java
+- C
+- Flask
+- Spring Boot
+- Django
+- Express.js
 
-### Making a Progressive Web App
+**AI and Infrastructure**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Deep learning
+- Computer vision
+- Git and GitHub
+- Networking
+- Wireshark
+- Cisco Packet Tracer
+- Cloud and security fundamentals
 
-### Advanced Configuration
+## Getting Started
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Prerequisites
 
-### Deployment
+- Node.js
+- npm
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Installation
 
-### `npm run build` fails to minify
+```bash
+git clone https://github.com/RodrickGulu/gulu_portfolio.git
+cd gulu_portfolio
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The development site opens at `http://localhost:3000`.
+
+### Available Scripts
+
+```bash
+npm start       # Start the development server
+npm test        # Run the test suite in watch mode
+npm run build   # Create a production build
+npm run eject   # Eject Create React App configuration
+```
+
+## Project Structure
+
+```text
+gulu_portfolio/
+├── public/
+│   ├── index.html
+│   ├── Rodrick_Gulu_CV.pdf
+│   └── resources/
+├── src/
+│   ├── App.js
+│   ├── App.css
+│   ├── index.js
+│   └── index.css
+├── package.json
+└── README.md
+```
+
+## Deployment
+
+Create an optimized production build with:
+
+```bash
+npm run build
+```
+
+The generated `build` directory can be deployed to a static React hosting provider such as Vercel, Netlify or GitHub Pages.
+
+## Contact
+
+- Email: [rodrickgulu13@gmail.com](mailto:rodrickgulu13@gmail.com)
+- GitHub: [github.com/RodrickGulu](https://github.com/RodrickGulu)
+- WhatsApp: [+254 791 008 970](https://wa.me/254791008970)
+
+## License
+
+This portfolio is a personal project. Project and source-code usage is subject to the licenses of the linked repositories.
