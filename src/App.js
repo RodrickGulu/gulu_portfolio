@@ -1,5 +1,5 @@
 import "./App.css";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 /*
   Content here mirrors the CV (same headline, profile, projects, experience,
@@ -164,17 +164,32 @@ const socialLinks = [
 ];
 
 function readSavedTheme() {
+  let savedTheme;
+
   try {
-    return localStorage.getItem("theme") === "dark";
+    savedTheme = localStorage.getItem("theme");
   } catch {
-    return false;
+    // Continue with the system preference when storage is unavailable.
   }
+
+  if (savedTheme === "dark") return true;
+  if (savedTheme === "light") return false;
+
+  return Boolean(
+    window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
 }
 
 function App() {
   const [darkMode, setDarkMode] = useState(readSavedTheme);
   const [activeFilter, setActiveFilter] = useState("All");
   const [expandedProject, setExpandedProject] = useState(null);
+  const [isCvPreviewOpen, setIsCvPreviewOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileMenuToggleRef = useRef(null);
+  const cvPreviewTriggerRef = useRef(null);
+  const cvPreviewCloseRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.toggle("dark", darkMode);
@@ -204,6 +219,51 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!isCvPreviewOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const previewTrigger = cvPreviewTriggerRef.current;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsCvPreviewOpen(false);
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("cv-preview-open");
+    window.addEventListener("keydown", closeOnEscape);
+    if (cvPreviewCloseRef.current) cvPreviewCloseRef.current.focus();
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.classList.remove("cv-preview-open");
+      window.removeEventListener("keydown", closeOnEscape);
+      if (previewTrigger) previewTrigger.focus();
+    };
+  }, [isCvPreviewOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        if (mobileMenuToggleRef.current) mobileMenuToggleRef.current.focus();
+      }
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    if (window.innerWidth <= 800 && mobileMenuToggleRef.current) {
+      mobileMenuToggleRef.current.focus();
+    }
+  };
+
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") {
       return projects;
@@ -215,15 +275,55 @@ function App() {
   return (
     <div className={`app ${darkMode ? "dark-mode" : ""}`}>
       <header className="navbar">
-        <div className="brand">Rodrick Gulu</div>
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+        <div className="navbar__top">
+          <div className="brand">
+            <img className="brand__mark" src="/logo192.png" alt="RG logo" />
+            <span>Rodrick Gulu</span>
+          </div>
+          <button
+            ref={mobileMenuToggleRef}
+            className="navbar__menu-toggle"
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+          >
+            <svg className="navbar__menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {isMobileMenuOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={isMobileMenuOpen ? "navbar__nav navbar__nav--open" : "navbar__nav"}
+        >
+          <a href="#home" onClick={closeMobileMenu}>
+            Home
+          </a>
+          <a href="#services" onClick={closeMobileMenu}>
+            Services
+          </a>
+          <a href="#about" onClick={closeMobileMenu}>
+            About
+          </a>
+          <a href="#experience" onClick={closeMobileMenu}>
+            Experience
+          </a>
+          <a href="#projects" onClick={closeMobileMenu}>
+            Projects
+          </a>
+          <a href="#skills" onClick={closeMobileMenu}>
+            Skills
+          </a>
+          <a href="#contact" onClick={closeMobileMenu}>
+            Contact
+          </a>
           <button
             className="theme-toggle"
             onClick={() => setDarkMode((prev) => !prev)}
@@ -258,7 +358,16 @@ function App() {
               <a className="primary-btn" href="#projects">
                 View Projects
               </a>
-              <a className="secondary-btn" href="\Rodrick_Gulu_CV.pdf" download>
+              <button
+                ref={cvPreviewTriggerRef}
+                className="secondary-btn cv-preview-trigger"
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setIsCvPreviewOpen(true)}
+              >
+                Preview CV
+              </button>
+              <a className="secondary-btn" href="/Rodrick_Gulu_CV.pdf" download>
                 Download CV
               </a>
             </div>
@@ -272,6 +381,18 @@ function App() {
           <div className="hero__panel">
             <div className="profile-stage">
               <div className="profile-visual">
+                <svg
+                  className="hero__circuit"
+                  viewBox="0 0 64 128"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M56 2v22H20v20h18v20H10v24h18v18H2" />
+                  <path d="M20 24h-8v12m26 8h14v18m-42 24H8v12" />
+                  <circle cx="12" cy="36" r="2" />
+                  <circle cx="52" cy="62" r="2" />
+                  <circle cx="8" cy="98" r="2" />
+                </svg>
                 <div className="portrait">
                   <div className="portrait__glow" />
                   <img
@@ -500,6 +621,47 @@ function App() {
           </div>
         </section>
       </main>
+
+      {isCvPreviewOpen && (
+        <div
+          className="cv-preview-overlay"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setIsCvPreviewOpen(false);
+            }
+          }}
+        >
+          <section
+            className="cv-preview-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cv-preview-title"
+          >
+            <div className="cv-preview-toolbar">
+              <h2 id="cv-preview-title">CV Preview</h2>
+              <div className="cv-preview-toolbar__actions">
+                <a className="cv-preview-download" href="/Rodrick_Gulu_CV.pdf" download>
+                  Download CV
+                </a>
+                <button
+                  ref={cvPreviewCloseRef}
+                  className="cv-preview-close"
+                  type="button"
+                  aria-label="Close CV preview"
+                  onClick={() => setIsCvPreviewOpen(false)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <iframe
+              className="cv-preview-frame"
+              src="/Rodrick_Gulu_CV.pdf"
+              title="Rodrick Gulu CV preview"
+            />
+          </section>
+        </div>
+      )}
 
       <footer className="footer">
         <div className="footer__brand">
