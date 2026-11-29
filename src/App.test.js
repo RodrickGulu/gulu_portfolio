@@ -10,21 +10,25 @@ test('renders portfolio content and contact links', () => {
   render(<App />);
 
   expect(screen.getAllByText('Rodrick Gulu')).toHaveLength(2);
-  expect(screen.getByRole('img', { name: 'Rodrick Gulu profile logo' })).toHaveAttribute(
+  expect(screen.getByRole('img', { name: 'Rodrick Gulu' })).toHaveAttribute(
     'src',
     '/resources/Friendly Office Selfie.png'
   );
+  expect(screen.getByRole('img', { name: 'RG logo' })).toHaveAttribute(
+    'src',
+    '/logo192.png'
+  );
   expect(
     screen.getByRole('heading', {
-      name: 'Designing elegant digital experiences that feel as good as they work.',
+      name: 'I build web apps and AI systems that work in the real world.',
     })
   ).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Selected work.' })).toBeInTheDocument();
   expect(
-    screen.getByRole('heading', { name: 'Let’s build something meaningful together.' })
+    screen.getByRole('heading', { name: 'Have a project in mind? Let’s talk.' })
   ).toBeInTheDocument();
 
-  const contactLinks = screen.getByRole('heading', { name: 'Let’s build something meaningful together.' })
+  const contactLinks = screen.getByRole('heading', { name: 'Have a project in mind? Let’s talk.' })
     .parentElement;
   expect(within(contactLinks).getByRole('link', { name: 'Email' })).toHaveAttribute(
     'href',
@@ -39,13 +43,13 @@ test('renders portfolio content and contact links', () => {
 test('filters projects by category', () => {
   render(<App />);
 
-  expect(screen.getByRole('heading', { name: 'Glaucoma AI Detection' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'GlaucoVision' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Retinal Image Classifier' })).toBeInTheDocument();
 
-  fireEvent.click(screen.getByRole('button', { name: 'AI / Healthcare' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Web Development' }));
 
-  expect(screen.getByRole('heading', { name: 'Glaucoma AI Detection' })).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'Retinal Image Classifier' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Hit After Hit Studio Website' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'GlaucoVision' })).not.toBeInTheDocument();
 });
 
 test('toggles and persists the theme', () => {
