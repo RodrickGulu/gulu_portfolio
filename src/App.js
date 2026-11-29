@@ -1,90 +1,136 @@
 import "./App.css";
 import { useEffect, useMemo, useState } from "react";
 
+/*
+  Content here mirrors the CV (same headline, profile, projects, experience,
+  skills). If you change one, change the other.
+*/
+
+const headline = "Software Developer | ICT Officer | AI & Machine Learning";
+
 const skills = [
   "React",
   "JavaScript",
+  "HTML & CSS",
+  "Python",
+  "Java",
+  "C",
+  "Flask",
+  "Spring Boot",
+  "Django",
+  "Express.js",
+  "Deep Learning",
+  "Computer Vision",
+  "Cloud & Security Basics",
+  "Networking",
+  "Wireshark",
+  "Cisco Packet Tracer",
+  "Git & GitHub",
+];
+
+const featuredSkills = [
+  "React",
   "Python",
   "Java",
   "Flask",
   "Spring Boot",
-  "Machine Learning",
   "Deep Learning",
-  "Git & GitHub",
 ];
 
 const services = [
   {
-    title: "Brand Identity",
-    text: "Visual systems and creative direction that make a brand feel clear, premium, and memorable.",
+    title: "Web Development",
+    text: "Responsive React frontends backed by Flask, Spring Boot, Django or Express.js, built to be fast and easy to maintain.",
   },
   {
-    title: "UX / UI Design",
-    text: "Thoughtful interfaces built for ease, clarity, and conversion across digital products.",
+    title: "AI & Machine Learning",
+    text: "Deep learning and computer vision models, taken from training notebooks all the way to a live prediction site.",
   },
   {
-    title: "Web Experiences",
-    text: "Responsive, high-performing websites that blend design polish with strong technical execution.",
+    title: "ICT Systems & Support",
+    text: "System maintenance, user support, technical documentation and ICT policy work, learned inside a government ICT department.",
   },
 ];
 
 const experience = [
   {
     title: "ICT Intern",
-    place: "NGAAF Headquarters",
+    place: "NGAAF Headquarters (National Government Affirmative Action Fund)",
     date: "2026",
-    description: "Supported internal IT systems, troubleshooting workflows, and digital operations for a modern workplace.",
+    description:
+      "Provide day-to-day ICT support and system maintenance. Contributed to formulating and amending the organization’s ICT Policy, covering data protection, incident escalation, backup and retention, business continuity and disaster recovery, and risk assessment. Work daily with senior government officials.",
+  },
+  {
+    title: "Cloud Computing & Security Training",
+    place: "Konza Technopolis",
+    date: "2026",
+    description:
+      "A week of training that prepares the NGAAF ICT team to take over administration of the cloud services hosting the organization’s website database and ERP system.",
+  },
+  {
+    title: "BSc Information Technology",
+    place: "Dedan Kimathi University of Technology",
+    date: "2025",
+    description:
+      "Specialized in software development. Final year deep learning project graded A, with training notebooks published on GitHub.",
   },
   {
     title: "IT Attachment",
     place: "Kenya National Archives",
     date: "2022",
-    description: "Worked on records systems and documentation workflows to make information easier to manage and access.",
-  },
-  {
-    title: "BSc Information Technology",
-    place: "DeKUT",
-    date: "2025",
-    description: "Focused on software engineering, AI, and systems design with hands-on project development.",
+    description:
+      "Worked on digital records management and documentation systems.",
   },
 ];
 
 const projects = [
   {
-    title: "Glaucoma AI Detection",
-    description: "Deep learning model for glaucoma diagnosis built around medical image analysis and healthcare insight.",
+    title: "GlaucoVision",
+    description:
+      "Glaucoma detection system: a deep learning model that detects glaucoma from retinal images, built in Python with convolutional neural networks. Final year project, graded A.",
     link: "https://github.com/RodrickGulu/Final_Year_Project/blob/main/training_model_with_blurry_image_filter.ipynb",
-    tag: "AI / Healthcare",
-    preview: "AI-driven medical screening workflow focused on high-clarity patient diagnostics.",
+    linkLabel: "View Code",
+    demoUrl: "https://glaucoma-detection.vercel.app/",
+    tag: "AI & Machine Learning",
+    preview:
+      "Retinal image screening model with a hosted prediction site.",
     previewUrl: "https://glaucoma-detection.vercel.app/",
   },
   {
     title: "Retinal Image Classifier",
-    description: "A classifier to validate retinal images and identify unsupported uploads with strong visual signal processing.",
+    description:
+      "Checks whether an uploaded image is a retinal scan before it reaches the diagnosis model, so invalid inputs are caught early.",
     link: "https://github.com/RodrickGulu/Final_Year_Project/blob/main/retinal1.ipynb",
-    tag: "Computer Vision",
-    preview: "Image-validation system designed to flag unsupported inputs before classification.",
-    previewUrl: "https://github.com/RodrickGulu/Final_Year_Project",
+    linkLabel: "View Code",
+    tag: "AI & Machine Learning",
+    preview:
+      "Input validation step for the glaucoma pipeline. Opens on GitHub because notebooks can’t be embedded here.",
   },
   {
     title: "Hit After Hit Studio Website",
-    description: "A refined studio website showcasing a creative business through a calm, premium digital presence.",
+    description:
+      "Responsive website that presents a creative studio with a clean, editorial layout and a clear path to get in touch.",
     link: "https://hahrec.vercel.app/",
-    tag: "Web Design",
-    preview: "Editorial-style landing page with a soft luxury aesthetic and clear conversion flow.",
+    linkLabel: "Visit Site",
+    tag: "Web Development",
+    preview: "Studio landing page.",
     previewUrl: "https://hahrec.vercel.app/",
   },
   {
-    title: "GitHub Portfolio",
-    description: "A curated collection of React, Flask, and machine learning work built with clarity and purpose.",
+    title: "More on GitHub",
+    description:
+      "React, Flask and machine learning work, including the notebooks behind my deep learning project.",
     link: "https://github.com/RodrickGulu",
+    linkLabel: "Open GitHub",
     tag: "Open Source",
-    preview: "A curated developer portfolio hub tying together code experiments and product work.",
-    previewUrl: "https://github.com/RodrickGulu",
+    preview: "My GitHub profile, with all repositories.",
   },
 ];
 
-const projectCategories = ["All", ...new Set(projects.map((project) => project.tag))];
+const projectCategories = [
+  "All",
+  ...new Set(projects.map((project) => project.tag)),
+];
 
 const socialLinks = [
   {
@@ -117,18 +163,27 @@ const socialLinks = [
   },
 ];
 
+function readSavedTheme() {
+  try {
+    return localStorage.getItem("theme") === "dark";
+  } catch {
+    return false;
+  }
+}
+
 function App() {
-  const [darkMode, setDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme === "dark";
-  });
+  const [darkMode, setDarkMode] = useState(readSavedTheme);
   const [activeFilter, setActiveFilter] = useState("All");
   const [expandedProject, setExpandedProject] = useState(null);
 
   useEffect(() => {
     document.body.classList.toggle("dark", darkMode);
     document.body.classList.toggle("premium", darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    try {
+      localStorage.setItem("theme", darkMode ? "dark" : "light");
+    } catch {
+      /* storage unavailable, theme just won't persist */
+    }
   }, [darkMode]);
 
   useEffect(() => {
@@ -163,10 +218,11 @@ function App() {
         <div className="brand">Rodrick Gulu</div>
         <nav>
           <a href="#home">Home</a>
-          <a href="#about">About</a>
           <a href="#services">Services</a>
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
           <button
             className="theme-toggle"
@@ -190,24 +246,26 @@ function App() {
       <main>
         <section className="hero reveal" id="home">
           <div className="hero__content">
-            <span className="eyebrow">Designer • Developer • Creative Technologist</span>
-            <h1>Designing elegant digital experiences that feel as good as they work.</h1>
+            <span className="eyebrow">{headline}</span>
+            <h1>I build web apps and AI systems that work in the real world.</h1>
             <p>
-              I build thoughtful interfaces, polished web experiences, and AI-driven products that balance function, taste, and clarity.
+              IT graduate with hands-on experience in a government ICT
+              department. I take projects from idea to a live, working product,
+              from React interfaces to deep learning models.
             </p>
 
             <div className="hero__actions">
               <a className="primary-btn" href="#projects">
                 View Projects
               </a>
-              <a className="secondary-btn" href="/cv.pdf" download>
+              <a className="secondary-btn" href="\Rodrick_Gulu_CV.pdf" download>
                 Download CV
               </a>
             </div>
 
             <div className="hero__meta">
               <span>Available for freelance</span>
-              <span>Based in Kenya</span>
+              <span>Based in Nairobi, Kenya</span>
             </div>
           </div>
 
@@ -216,10 +274,11 @@ function App() {
               <div className="profile-visual">
                 <div className="portrait">
                   <div className="portrait__glow" />
-                  <div className="portrait__figure">
-                    <div className="portrait__head" />
-                    <div className="portrait__body" />
-                  </div>
+                  <img
+                    className="portrait__photo"
+                    src="/resources/Friendly Office Selfie.png"
+                    alt="Rodrick Gulu"
+                  />
                   <div className="portrait__ring portrait__ring--one" />
                   <div className="portrait__ring portrait__ring--two" />
                 </div>
@@ -230,17 +289,17 @@ function App() {
                 <div className="profile-card__top">
                   <img
                     className="profile-badge"
-                    src="/resources/Friendly Office Selfie.png"
-                    alt="Rodrick Gulu profile logo"
+                    src="/logo192.png"
+                    alt="RG logo"
                   />
                   <span className="mini-tag">Portfolio 2026</span>
                 </div>
                 <div className="profile-meta">
                   <span className="label">Current focus</span>
-                  <h3>Brand systems, product interfaces, and AI-enhanced experiences.</h3>
+                  <h3>Web applications, machine learning systems and ICT solutions.</h3>
                 </div>
                 <div className="stack-list">
-                  {skills.slice(0, 6).map((skill) => (
+                  {featuredSkills.map((skill) => (
                     <span key={skill}>{skill}</span>
                   ))}
                 </div>
@@ -251,14 +310,14 @@ function App() {
 
         <section className="services section reveal" id="services">
           <div className="section-header">
-            <span className="eyebrow">Capabilities</span>
-            <h2>Designing with clarity, emotion, and purpose.</h2>
+            <span className="eyebrow">What I do</span>
+            <h2>Software, machine learning and ICT, handled end to end.</h2>
           </div>
 
           <div className="service-grid">
-            {services.map((service) => (
+            {services.map((service, index) => (
               <article className="service-card" key={service.title}>
-                <span className="service-number">0{services.indexOf(service) + 1}</span>
+                <span className="service-number">0{index + 1}</span>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
               </article>
@@ -269,26 +328,31 @@ function App() {
         <section className="about section reveal" id="about">
           <div className="section-header">
             <span className="eyebrow">About</span>
-            <h2>Turning ideas into useful digital products.</h2>
+            <h2>Strong fundamentals, built on real work.</h2>
           </div>
 
           <div className="about__grid">
             <div className="about__text">
               <p>
-                I am Rodrick Gulu, an IT graduate from Dedan Kimathi University of Technology,
-                driven by the belief that technology should be both useful and beautifully considered.
+                I’m Rodrick Gulu, an IT graduate of Dedan Kimathi University of
+                Technology who specialized in software development. I started
+                with C, moved to Java and then Python, and that foundation makes
+                picking up new languages and frameworks quick.
               </p>
               <p>
-                My work spans web development, backend systems, and machine learning projects,
-                including retinal image analysis and deep learning-powered healthcare tools.
+                My final year deep learning project, a glaucoma detection
+                system, was graded A. Today I work in the ICT department at NGAAF,
+                where I support live systems, helped shape the organization’s
+                ICT policy, and trained for cloud administration and security.
               </p>
             </div>
 
             <div className="about__card">
               <span className="quote-mark">“</span>
               <p>
-                I bring together clean design thinking and practical engineering to create products
-                that feel refined and work smoothly.
+                Working with senior government officials every day has taught me
+                to communicate clearly, stay reliable and handle sensitive work
+                with discretion.
               </p>
             </div>
           </div>
@@ -297,12 +361,12 @@ function App() {
         <section className="experience section reveal" id="experience">
           <div className="section-header">
             <span className="eyebrow">Experience</span>
-            <h2>My journey so far.</h2>
+            <h2>Experience and training.</h2>
           </div>
 
           <div className="timeline">
             {experience.map((item) => (
-              <div className="timeline-item" key={`${item.title}-${item.date}`}>
+              <div className="timeline-item" key={`${item.title}-${item.place}`}>
                 <div className="timeline-marker" aria-hidden="true" />
                 <div className="timeline-content">
                   <div className="timeline-topline">
@@ -353,8 +417,13 @@ function App() {
                     {expandedProject === project.title ? "Hide Preview" : "Preview"}
                   </button>
                   <a href={project.link} target="_blank" rel="noreferrer">
-                    View Project
+                    {project.linkLabel || "View Project"}
                   </a>
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noreferrer">
+                      Live Demo
+                    </a>
+                  )}
                 </div>
 
                 {expandedProject === project.title && (
@@ -374,6 +443,7 @@ function App() {
                               src={project.previewUrl}
                               title={`${project.title} website preview`}
                               loading="lazy"
+                              scrolling="no"
                               referrerPolicy="no-referrer-when-downgrade"
                             />
                           </div>
@@ -413,7 +483,7 @@ function App() {
         <section className="contact section reveal" id="contact">
           <div className="contact-card">
             <span className="eyebrow">Contact</span>
-            <h2>Let’s build something meaningful together.</h2>
+            <h2>Have a project in mind? Let’s talk.</h2>
             <div className="contact-links">
               {socialLinks.map((link) => (
                 <a
@@ -436,7 +506,7 @@ function App() {
           <img className="footer__mark" src="/logo192.png" alt="Rodrick Gulu logo" />
           <div>
             <strong>Rodrick Gulu</strong>
-            <span>Creative developer</span>
+            <span>Software Developer</span>
           </div>
         </div>
 
@@ -455,7 +525,7 @@ function App() {
         </div>
 
         <p>© {new Date().getFullYear()} Rodrick Gulu</p>
-        <p>Built with React • Crafted for premium digital storytelling</p>
+        <p>Built with React</p>
       </footer>
     </div>
   );
