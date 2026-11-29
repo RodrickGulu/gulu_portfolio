@@ -2,7 +2,7 @@
 
 A responsive personal portfolio showcasing my work in software development, artificial intelligence and ICT support.
 
-**Portfolio:** https://github.com/RodrickGulu/gulu_portfolio
+**Portfolio:** https://gulu-portfolio.vercel.app
 
 ## Highlights
 
