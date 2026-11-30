@@ -413,7 +413,7 @@ function App() {
                     src="/logo192.png"
                     alt="RG logo"
                   />
-                  <span className="mini-tag">Portfolio 2026</span>
+                  <span className="mini-tag">Portfolio {new Date().getFullYear()}</span>
                 </div>
                 <div className="profile-meta">
                   <span className="label">Current focus</span>
