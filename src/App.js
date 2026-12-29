@@ -76,7 +76,7 @@ const experience = [
   },
   {
     title: "IT Attachment",
-    place: "Kenya National Archives",
+    place: "The Kenya National Archives and Documentation Service (KNAADS)",
     date: "2022",
     description:
       "Worked on digital records management and documentation systems.",
